@@ -1,0 +1,1001 @@
+html_content = """<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后豐鐵馬道｜穿越百年山線鐵道的綠意騎行</title>
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d8f3dc;
+            --warm: #e9c46a;
+            --warm-dark: #e76f51;
+            --bg: #f8faf8;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --text-muted: #52606d;
+            --border: #e4e7eb;
+            --shadow: 0 10px 25px rgba(27, 67, 50, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* 導覽列 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        /* 主視覺 Hero */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 52%, #52b788 100%);
+            color: #fff;
+            padding: 5.5rem 1.5rem 4.5rem;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            bottom: -100px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: var(--primary-dark);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--accent);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            padding: 1.8rem;
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.1rem;
+            color: var(--warm);
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(0, 0, 0, 0.16);
+            padding: 0.95rem;
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.2rem;
+        }
+
+        /* 通用區塊 */
+        section {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.8rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--primary-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+        }
+
+        /* 特色簡介 */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        /* 路線時間軸 */
+        .route-wrap {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .route-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin: 2rem 0 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .route-bar::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-light), var(--warm-dark));
+            border-radius: 999px;
+            z-index: 0;
+        }
+
+        .route-node {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 110px;
+            font-family: inherit;
+        }
+
+        .node-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .route-node.active .node-dot,
+        .route-node:hover .node-dot {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.12);
+        }
+
+        .node-title {
+            margin-top: 0.65rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .node-km {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .route-detail {
+            margin-top: 1.5rem;
+            background: #f4f9f5;
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .route-detail h4 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .route-detail p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .route-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* 必訪景點卡片 */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .spots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .spot-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spot-banner {
+            padding: 2rem 1.6rem;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            min-height: 135px;
+        }
+
+        .bg-bridge { background: linear-gradient(135deg, #2b5876, #4e4376); }
+        .bg-tunnel { background: linear-gradient(135deg, #3c3b3f, #605c3c); }
+        .bg-park { background: linear-gradient(135deg, #134e5e, #71b280); }
+        .bg-ranch { background: linear-gradient(135deg, #b06a2e, #e9c46a); }
+
+        .spot-banner h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .spot-tag {
+            font-size: 0.78rem;
+            padding: 0.25rem 0.7rem;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .spot-body {
+            padding: 1.4rem 1.6rem;
+            flex: 1;
+        }
+
+        .spot-body p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 1rem;
+        }
+
+        .spot-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* 交通與騎乘資訊 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .info-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 0.65rem 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: var(--text);
+        }
+
+        /* 實用小提醒 */
+        .tips-box {
+            background: linear-gradient(135deg, #fff8e8 0%, #fefae0 100%);
+            border: 1px solid #f0e2b6;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tips-box h3 {
+            color: #9c6615;
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .tip-item {
+            font-size: 0.92rem;
+            color: #5c4b23;
+        }
+
+        .tip-item strong {
+            display: block;
+            color: #7f4f00;
+            margin-bottom: 0.25rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 2.2rem 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p + p {
+            margin-top: 0.4rem;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* RWD 響應式 */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+            .intro-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            .spots-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .route-bar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .route-bar::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 1rem 1.5rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+                gap: 0.8rem;
+            }
+            nav ul.open {
+                display: flex;
+            }
+            .hero {
+                padding: 4rem 1.2rem 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#top" class="logo">
+                <span class="logo-badge">🚲</span>
+                <span>后豐鐵馬道</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#intro">特色簡介</a></li>
+                    <li><a href="#route">路線導覽</a></li>
+                    <li><a href="#spots">必訪景點</a></li>
+                    <li><a href="#info">交通與資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero" id="top">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-tag">台中經典自行車道｜舊山線鐵道改建</span>
+                <h1>后豐鐵馬道<br>穿越百年山線的綠意騎行</h1>
+                <p>
+                    全長約 4.5 公里，串聯大甲溪花梁鋼橋與九號隧道，平緩好騎的專用道非常適合親子同遊、情侶約會與朋友輕鬆出遊。還能順道銜接東豐自行車綠廊，享受一整天的田園風光。
+                </p>
+                <div class="hero-actions">
+                    <a href="#route" class="btn btn-primary">探索路線站點</a>
+                    <a href="#spots" class="btn btn-outline">查看必訪景點</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <h3>📍 路線快速一覽</h3>
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">4.5 km</div>
+                        <div class="stat-label">全長距離（單程）</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">20–30 分</div>
+                        <div class="stat-label">單程輕鬆騎乘</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1,269 m</div>
+                        <div class="stat-label">九號隧道長度</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">★☆☆☆☆</div>
+                        <div class="stat-label">體力難度（平緩）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- 特色簡介 -->
+        <section id="intro">
+            <div class="section-header">
+                <div class="section-subtitle">Highlights</div>
+                <h2 class="section-title">為什麼大家愛來后豐鐵馬道？</h2>
+                <p class="section-desc">
+                    結合百年鐵道歷史與壯闊河谷景觀，是台灣最具代表性的休閒自行車道之一。
+                </p>
+            </div>
+            <div class="intro-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>百年舊山線歷史</h3>
+                    <p>由台鐵舊山線鐵道改建而成，保留花梁鋼橋與九號隧道等歷史建築，騎車同時感受歲月痕跡。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>全線汽機車禁止進入</h3>
+                    <p>獨立且平坦的自行車專用道，坡度相當溫和，小朋友、長輩或久沒運動的人都能安心享受。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>串聯東豐自行車綠廊</h3>
+                    <p>起點國道四號高架橋下可無縫銜接全長 13.6 公里的東豐綠廊，輕鬆規劃半日或一日雙路線之旅。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 互動路線導覽 -->
+        <section id="route">
+            <div class="section-header">
+                <div class="section-subtitle">Route Map</div>
+                <h2 class="section-title">沿線站點互動導覽</h2>
+                <p class="section-desc">
+                    點擊下方各個站點，快速了解沿途距離、風景特色與建議停留重點。
+                </p>
+            </div>
+            <div class="route-wrap">
+                <div class="route-bar" id="routeBar">
+                    <button class="route-node active" data-index="0">
+                        <span class="node-dot">🏁</span>
+                        <span class="node-title">國道四號起點</span>
+                        <span class="node-km">0.0 km</span>
+                    </button>
+                    <button class="route-node" data-index="1">
+                        <span class="node-dot">🌉</span>
+                        <span class="node-title">花梁鋼橋</span>
+                        <span class="node-km">0.6 km</span>
+                    </button>
+                    <button class="route-node" data-index="2">
+                        <span class="node-dot">🚇</span>
+                        <span class="node-title">九號隧道</span>
+                        <span class="node-km">1.2 km</span>
+                    </button>
+                    <button class="route-node" data-index="3">
+                        <span class="node-dot">🐴</span>
+                        <span class="node-title">后里馬場</span>
+                        <span class="node-km">4.5 km</span>
+                    </button>
+                </div>
+                <div class="route-detail" id="routeDetail">
+                    <div>
+                        <h4 id="detailTitle">國道四號高架橋下（起點）</h4>
+                        <p id="detailDesc">后豐鐵馬道與東豐自行車綠廊的交會點，周邊設有多家自行車出租店與停車場，建議在此租車並補充水分後出發。</p>
+                    </div>
+                    <span class="route-badge" id="detailBadge">補給・租車熱點</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 必訪景點 -->
+        <section id="spots">
+            <div class="section-header">
+                <div class="section-subtitle">Attractions</div>
+                <h2 class="section-title">沿途必訪亮點</h2>
+                <p class="section-desc">
+                    從壯觀的跨河鐵橋到清涼幽靜的磚造隧道，每一段都超適合停下來拍照留念。
+                </p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">全部景點</button>
+                <button class="tab-btn" data-filter="history">歷史鐵道</button>
+                <button class="tab-btn" data-filter="nature">自然休閒</button>
+            </div>
+
+            <div class="spots-grid" id="spotsGrid">
+                <article class="spot-card" data-category="history">
+                    <div class="spot-banner bg-bridge">
+                        <h3>大甲溪花梁鋼橋</h3>
+                        <span class="spot-tag">歷史鐵道</span>
+                    </div>
+                    <div class="spot-body">
+                        <p>建於 1908 年的鋼桁架鐵橋，全長 382 公尺，橫跨壯闊的大甲溪溪谷。騎上橋面可俯瞰開闊河床與遠山景致，是整條路線最經典的拍照地標。</p>
+                        <div class="spot-meta">
+                            <span>📸 必拍視角：橋中央與橋頭鋼構</span>
+                            <span>⏱ 建議停留：10 分鐘</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="spot-card" data-category="history">
+                    <div class="spot-banner bg-tunnel">
+                        <h3>九號隧道</h3>
+                        <span class="spot-tag">歷史鐵道</span>
+                    </div>
+                    <div class="spot-body">
+                        <p>舊山線最長的隧道，全長 1,269 公尺。隧道口保留「氣象雄深」等石額，騎進內部立刻感受到天然涼意，搭配柔和燈光彷彿穿越時光隧道。</p>
+                        <div class="spot-meta">
+                            <span>❄️ 特色：夏日避暑最涼路段</span>
+                            <span>🕘 開放時間：依現場公告（夜間不開放）</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="spot-card" data-category="nature">
+                    <div class="spot-banner bg-ranch">
+                        <h3>后里馬場</h3>
+                        <span class="spot-tag">自然休閒</span>
+                    </div>
+                    <div class="spot-body">
+                        <p>位於路線終點附近，是台灣歷史悠久的官營馬場，園區內有綠樹成蔭的林道與歷史馬廄建築，非常適合順遊休憩、散步拍照。</p>
+                        <div class="spot-meta">
+                            <span>🐎 特色：百年馬廄與森林步道</span>
+                            <span>📍 位置：終點處可順道前往</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="spot-card" data-category="nature">
+                    <div class="spot-banner bg-park">
+                        <h3>夫妻樹與沿途綠廊</h3>
+                        <span class="spot-tag">自然休閒</span>
+                    </div>
+                    <div class="spot-body">
+                        <p>過了九號隧道往后里方向，沿線林蔭茂密、微風徐徐，途中設有休憩廣場與觀景平台，能放慢節奏享受田野與樹蔭交織的愜意氛圍。</p>
+                        <div class="spot-meta">
+                            <span>🌳 特色：樹蔭遮蔽率高、風景悠閒</span>
+                            <span>☕ 沿線有不少特色飲品小站</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 交通與騎乘資訊 -->
+        <section id="info">
+            <div class="section-header">
+                <div class="section-subtitle">Practical Info</div>
+                <h2 class="section-title">交通方式與騎乘小提醒</h2>
+                <p class="section-desc">
+                    行前先確認交通與租車方式，讓整趟小旅行更加順暢輕鬆。
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🚗 自行開車與停車</h3>
+                    <ul class="info-list">
+                        <li><strong>起點方向（豐原端）：</strong>行駛國道 4 號下豐原端交流道，往台 3 線（豐勢路）方向，於國道 4 號高架橋下周邊設有收費停車場與租車行。</li>
+                        <li><strong>終點方向（后里端）：</strong>可導航至「后里馬場」周邊停車場，從后里端出發往花梁鋼橋方向騎行也非常方便。</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🚆 大眾運輸工具</h3>
+                    <ul class="info-list">
+                        <li><strong>搭乘台鐵至豐原站：</strong>出站後可轉乘公車往東勢、石岡方向，於「朴子口」或「國道四號高架橋下」鄰近站牌下車。</li>
+                        <li><strong>搭乘台鐵至后里站：</strong>出站後步行或轉乘公車、計程車前往后里馬場，即可輕鬆抵達后豐鐵馬道終點處開始騎乘。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 出發前小提醒</h3>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <strong>選擇合適車款</strong>
+                        一般腳踏車就能輕鬆騎完，若打算連同東豐自行車綠廊一起挑戰，租借電動輔助車會更省力愜意。
+                    </div>
+                    <div class="tip-item">
+                        <strong>留意隧道通行規範</strong>
+                        九號隧道內光線較暗且車道較窄，請減速慢行、勿併排停留拍照，並留意對向來車。
+                    </div>
+                    <div class="tip-item">
+                        <strong>防曬與補充水分</strong>
+                        花梁鋼橋段無遮蔽，建議攜帶帽子、防曬乳與水壺；隧道內較涼爽，進出時可留意溫差。
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>后豐鐵馬道介紹網頁｜祝你有一趟愉快的鐵道綠意騎行之旅</p>
+        <p>※ 本頁面為觀光旅遊介紹範本，實際開放時間與交通資訊請以官方最新公告為準。</p>
+    </footer>
+
+    <script>
+        // 手機版選單開關
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+        menuToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+        });
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("open");
+            });
+        });
+
+        // 路線站點互動切換
+        const routeData = [
+            {
+                title: "國道四號高架橋下（起點）",
+                desc: "后豐鐵馬道與東豐自行車綠廊的交會點，周邊設有多家自行車出租店與停車場，建議在此租車並補充水分後出發。",
+                badge: "補給・租車熱點"
+            },
+            {
+                title: "大甲溪花梁鋼橋（約 0.6 km）",
+                desc: "橫跨大甲溪的百年鋼構鐵橋，全長 382 公尺。橋上視野遼闊，可同時欣賞河谷與鐵道結構之美，是最受歡迎的拍照點。",
+                badge: "人氣必拍地標"
+            },
+            {
+                title: "九號隧道（約 1.2 km）",
+                desc: "全長 1,269 公尺的舊山線最長隧道，內部涼爽通風、設有照明。請注意隧道內禁止併排與臨時停車拍照，保持安全車距。",
+                badge: "天然冷氣隧道"
+            },
+            {
+                title: "后里馬場（終點，約 4.5 km）",
+                desc: "抵達后里端終點，周邊綠意盎然且歷史氛圍濃厚，可安排休憩吃點心，再原路折返或順遊周邊景點。",
+                badge: "終點休憩站"
+            }
+        ];
+
+        const routeNodes = document.querySelectorAll(".route-node");
+        const detailTitle = document.getElementById("detailTitle");
+        const detailDesc = document.getElementById("detailDesc");
+        const detailBadge = document.getElementById("detailBadge");
+
+        routeNodes.forEach(node => {
+            node.addEventListener("click", () => {
+                const idx = Number(node.dataset.index);
+                routeNodes.forEach(n => n.classList.remove("active"));
+                node.classList.add("active");
+                detailTitle.textContent = routeData[idx].title;
+                detailDesc.textContent = routeData[idx].desc;
+                detailBadge.textContent = routeData[idx].badge;
+            });
+        });
+
+        // 景點分類篩選
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const spotCards = document.querySelectorAll(".spot-card");
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const filter = btn.dataset.filter;
+                tabBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                spotCards.forEach(card => {
+                    if (filter === "all" || card.dataset.category === filter) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+"""
+
+with open("houfeng_bikeway.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("HTML file generated successfully: houfeng_bikeway.html")
